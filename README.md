@@ -13,6 +13,11 @@ I build retrieval systems that cite their sources, and the web apps around them.
 <a href="mailto:tahasohail85@gmail.com"><img src="https://img.shields.io/badge/Email-0a1230?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
 </p>
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/terminal-still.svg" />
+  <img src="./assets/terminal.svg" width="100%" alt="Illustrative Sabaq AI terminal run: a syllabus question passes the confidence gate and gets a cited answer; an off-syllabus question is refused with no model call." />
+</picture>
+
 ## 👨‍💻 Who I Am
 
 ```ts
