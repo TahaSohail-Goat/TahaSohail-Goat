@@ -11,10 +11,10 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
       - name: Generate stats card
-        uses: stats-organization/github-readme-stats-action@v2
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2
         with:
           card: stats
           options: username=${{ github.repository_owner }}&show_icons=true&theme=nord&border_color=38bdf8
@@ -22,51 +22,11 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Generate top languages card
-        uses: stats-organization/github-readme-stats-action@v2
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2
         with:
           card: top-langs
-          options: username=${{ github.repository_owner }}&layout=compact&theme=nord&border_color=38bdf8
+          options: username=${{ github.repository_owner }}&layout=compact&card_width=360&theme=nord&border_color=38bdf8
           path: profile/top-langs.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Generate Sabaq AI pin
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: pin
-          options: username=TahaSohail-Goat&repo=SabaqAI&theme=nord&border_color=1BB56B
-          path: profile/pin-sabaqai.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Generate Studify pin
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: pin
-          options: username=TahaSohail-Goat&repo=Studify&theme=nord&border_color=38bdf8
-          path: profile/pin-studify.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Generate Smart Disaster Response MIS pin
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: pin
-          options: username=TahaSohail-Goat&repo=SmartDisasterResponseMIS&theme=nord&border_color=38bdf8
-          path: profile/pin-smart-disaster-response-mis.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Generate CDIEM pin
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: pin
-          options: username=TahaSohail-Goat&repo=CDIEM&theme=nord&border_color=38bdf8
-          path: profile/pin-cdiem.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Generate SeaRoute Navigator pin
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: pin
-          options: username=TahaSohail-Goat&repo=SeaRoute-Navigator&theme=nord&border_color=38bdf8
-          path: profile/pin-searoute-navigator.svg
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Commit cards
@@ -75,4 +35,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add profile/*.svg
           git commit -m "Update README cards" || exit 0
+          git pull --rebase
           git push
